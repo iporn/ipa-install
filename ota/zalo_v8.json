@@ -1,0 +1,83 @@
+{
+  "version": "8.3.1",
+  "minDylib": "8.3",
+  "updatedAt": "2026-12-25",
+  "changelog": [
+    "v8.3: Thêm hệ thống Cập nhật OTA & FAQ từ xa, không cần tiêm lại dylib.",
+    "Tự tải cấu hình OTA khi mở Zalo và lưu bản đệm để dùng được cả khi offline.",
+    "Đổi được từ xa URL/secret Drive Sync, chu kỳ quét file, số lần thử lại upload.",
+    "Đổi được từ xa nguồn dịch (Google, MyMemory, Lingva) và danh sách link rút gọn cần cảnh báo.",
+    "Có công tắc tắt từ xa tính năng bị lỗi (disabledFeatures) và bản vá JavaScript nhỏ (jsPatch)."
+  ],
+  "faq": [
+    {
+      "q": "Cập nhật OTA có cần tiêm lại dylib không?",
+      "a": "Không. Mở Zalo là dylib tự tải cấu hình mới. Bạn cũng có thể bấm \"Kiểm tra cập nhật OTA\" trong tab CÔNG CỤ."
+    },
+    {
+      "q": "Không có mạng thì OTA có chạy không?",
+      "a": "Có. Dylib dùng bản cấu hình đã lưu trong Documents/ZaloPremium/ota_config.json, nên vẫn chạy bình thường khi offline."
+    },
+    {
+      "q": "File lưu ở đâu trên máy?",
+      "a": "Trong Documents/ZaloPremium/SavedFiles/<Tên nhóm/chat>/ của Zalo. File không bị Zalo xoá hay báo hết hạn."
+    },
+    {
+      "q": "File được đẩy lên Google Drive ở đâu?",
+      "a": "Vào thư mục \"Zalo\" trên Google Drive, mỗi nhóm/cuộc trò chuyện có một thư mục con riêng."
+    },
+    {
+      "q": "Vì sao file chưa lên Drive?",
+      "a": "Kiểm tra công tắc \"Tự động upload lên Google Drive\" đang bật, bấm \"Kiểm tra kết nối Drive Sync\", và xem thanh tiến độ có báo lỗi hay đang tạm dừng không. Bấm \"Tiếp tục\" hoặc \"Upload tất cả chưa đồng bộ\"."
+    },
+    {
+      "q": "Tôi tự đặt URL Drive Sync trong menu thì OTA có ghi đè không?",
+      "a": "Không. URL bạn tự dán luôn được ưu tiên; OTA chỉ dùng khi bạn để trống ô URL."
+    },
+    {
+      "q": "File Zalo đã báo \"Đã hết hạn\" có lưu lại được không?",
+      "a": "Không. File đã bị xoá khỏi máy chủ Zalo thì không tải lại được; chỉ lưu được file còn tải được."
+    },
+    {
+      "q": "OTA có thay được dylib mới hoàn toàn không?",
+      "a": "OTA chỉ đổi cấu hình, ghi chú, FAQ và bản vá nhỏ. Tính năng native mới vẫn cần tiêm dylib mới một lần."
+    }
+  ],
+  "notice": "",
+  "driveSyncUrl": "https://script.google.com/macros/s/AKfycbzcbPg_fpkZG67AT7K0Nuym9rXdajCgAINO1nV_uD5vB1lvgPpi-GruqUDxkaMak9pS6Q/exec",
+  "driveSyncSecret": "3ef116e88e9f50236cbb0d6a79fe28e1",
+  "scanIntervalSec": 20,
+  "maxRetryAttempts": 6,
+  "translateEndpoints": {
+    "google": "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl={tl}&dt=t&q={q}",
+    "mymemory": "https://api.mymemory.translated.net/get?q={q}&langpair={sl}|{tl}",
+    "lingva": "https://lingva.ml/api/v1/auto/{tl}/{q},https://lingva.lunar.icu/api/v1/auto/{tl}/{q},https://translate.plausibility.cloud/api/v1/auto/{tl}/{q}"
+  },
+  "suspiciousDomains": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.ly",
+    "rb.gy",
+    "is.gd",
+    "cutt.ly",
+    "bom.so",
+    "s.net.vn",
+    "goo.gl",
+    "ow.ly",
+    "shorturl.at",
+    "rebrand.ly",
+    "tiny.cc",
+    "bitly.vn",
+    "linkrutgon.com",
+    "rutgon.net",
+    "v.gd",
+    "buff.ly",
+    "t.co",
+    "s.id",
+    "shorte.st",
+    "adf.ly",
+    "bl.ink"
+  ],
+  "disabledFeatures": [],
+  "jsPatch": ""
+}
